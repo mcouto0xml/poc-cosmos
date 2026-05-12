@@ -26,7 +26,8 @@ services:
     container_name: stable3
     restart: unless-stopped
     environment:
-      STABLE_3: http://nothing:8000
+      # Porta 8006 é só no host; na rede Docker o Wall escuta em 8000.
+      STABLE_3: http://wall:8000
     ports:
       - "127.0.0.1:8003:8000"
     networks:
@@ -48,11 +49,21 @@ services:
     container_name: feat3
     restart: unless-stopped
     environment:
-      FEAT_3: http://nothing:8000
+      FEAT_3: http://wall:8000
     ports:
       - "127.0.0.1:8005:8000"
     networks:
       - microservices
+
+  wall:
+    image: wall:1.0
+    container_name: wall
+    restart: unless-stopped    
+    ports:
+      - "127.0.0.1:8006:8000"
+    networks:
+      - microservices
+
 
 networks:
   microservices:

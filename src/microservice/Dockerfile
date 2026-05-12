@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir \
 COPY src/microservice/main.py .
 
 ARG URL
-ENV FEAT_3=${URL}
+ENV STABLE_3=${URL}
 
 EXPOSE 8000
 

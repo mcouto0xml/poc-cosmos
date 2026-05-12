@@ -8,8 +8,7 @@ from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 import json
 
-URL = "FEAT_3"
-
+URL = "STABLE_3"
 # ---------------------------------------------------------------------------
 # Logging
 # ---------------------------------------------------------------------------
@@ -211,16 +210,17 @@ async def health():
     try:
         async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.get(url)
-
-        if response.status_code == 200:
-            return {"status": "ok"}
-    except:
+    except Exception as exc:
+        logger.warning("Dependency health check request failed: %s", exc)
         raise HTTPException(
-            status_code=response.status_code,
-            detail="Dependency health check failed"
-        )
+            status_code=503,
+            detail="Dependency health check failed",
+        ) from exc
+
+    if response.status_code == 200:
+        return {"status": "ok"}
 
     raise HTTPException(
         status_code=response.status_code,
-        detail="Dependency health check failed"
+        detail="Dependency health check failed",
     )

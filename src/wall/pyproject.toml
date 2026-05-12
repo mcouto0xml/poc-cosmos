@@ -1,0 +1,20 @@
+[project]
+name = "wall"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "git.inteli.edu.br",email = "murilo.oliveira@sou.inteli.edu.br"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi (>=0.136.1,<0.137.0)",
+    "uvicorn (>=0.46.0,<0.47.0)"
+]
+
+[tool.poetry]
+packages = [{include = "wall", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
