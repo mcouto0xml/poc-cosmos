@@ -170,7 +170,7 @@ async def forward_request(url: str, headers: dict, body: bytes) -> dict:
         
         async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(
-                url,
+                f"{url}/action",
                 content=body,  # Body agora contém path modificado
                 headers=filtered_headers,
             )
@@ -202,4 +202,25 @@ async def crash():
     logger.critical("GET /crash hit - killing the process now!")
     os._exit(1)   # bypasses all Python cleanup; process dies immediately
 
-@app.get("")
+
+@app.get("/healthz")
+async def health():
+    url = os.getenv(URL)
+    url = f"{url}/healthz"
+
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            response = await client.get(url)
+
+        if response.status_code == 200:
+            return {"status": "ok"}
+    except:
+        raise HTTPException(
+            status_code=response.status_code,
+            detail="Dependency health check failed"
+        )
+
+    raise HTTPException(
+        status_code=response.status_code,
+        detail="Dependency health check failed"
+    )
