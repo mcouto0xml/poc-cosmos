@@ -5,4 +5,4 @@ build-all:
 	docker build -t micro4:1.0 . &
 
 build:
-	docker build -t micro$(VERSION):1.0 --build-arg URL=http://localhost:800$(VERSION) .
+	docker build -t stable$(VERSION):1.0 .

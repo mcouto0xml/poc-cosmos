@@ -2,7 +2,8 @@ import jwt
 
 def generate():
     token = jwt.encode({
-                        "NEXT_URL_2": "http://micro3:8004/action",
+                        "STABLE_1": "http://feat2:8000/action",
+                        "FEAT_2": "http://feat3:8000/action",
                         }, 
                         "supersecret", 
                         algorithm="HS256"

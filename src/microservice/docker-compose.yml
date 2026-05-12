@@ -1,46 +1,56 @@
 services:
-  micro1:
-    image: micro1:1.0
-    container_name: micro1
+  stable1:
+    image: stable1:1.0
+    container_name: stable1
     restart: unless-stopped
+    environment:
+      STABLE_1: http://stable2:8000/action
     ports:
-      - "127.0.0.1:8001:8001"
+      - "127.0.0.1:8001:8000"
     networks:
       - microservices
 
-  micro2:
-    image: micro2:1.0
-    container_name: micro2
+  stable2:
+    image: stable2:1.0
+    container_name: stable2
     restart: unless-stopped
+    environment:
+      STABLE_2: http://stable3:8000/action
     ports:
-      - "127.0.0.1:8002:8002"
+      - "127.0.0.1:8002:8000"
     networks:
       - microservices
 
-  micro3:
-    image: micro3:1.0
-    container_name: micro3
+  stable3:
+    image: stable3:1.0
+    container_name: stable3
     restart: unless-stopped
+    environment:
+      STABLE_3: http://nothing:8000/action
     ports:
-      - "127.0.0.1:8003:8003"
+      - "127.0.0.1:8003:8000"
     networks:
       - microservices
 
-  micro4:
-    image: micro4:1.0
-    container_name: micro4
+  feat2:
+    image: feat2:1.0
+    container_name: feat2
     restart: unless-stopped
+    environment:
+      FEAT_2: http://stable3:8000/action
     ports:
-      - "127.0.0.1:8004:8004"
+      - "127.0.0.1:8004:8000"
     networks:
       - microservices
 
-  micro5:
-    image: micro5:1.0
-    container_name: micro5
+  feat3:
+    image: feat3:1.0
+    container_name: feat3
     restart: unless-stopped
+    environment:
+      FEAT_3: http://nothing:8000/action
     ports:
-      - "127.0.0.1:8005:8005"
+      - "127.0.0.1:8005:8000"
     networks:
       - microservices
 

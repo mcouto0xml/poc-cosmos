@@ -14,8 +14,8 @@ RUN pip install --no-cache-dir \
 COPY src/microservice/main.py .
 
 ARG URL
-ENV NEXT_URL_5=${URL}
+ENV FEAT_3=${URL}
 
-EXPOSE 8005
+EXPOSE 8000
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8005"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
