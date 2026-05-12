@@ -1,0 +1,49 @@
+services:
+  micro1:
+    image: micro1:1.0
+    container_name: micro1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks:
+      - microservices
+
+  micro2:
+    image: micro2:1.0
+    container_name: micro2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8002:8002"
+    networks:
+      - microservices
+
+  micro3:
+    image: micro3:1.0
+    container_name: micro3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8003:8003"
+    networks:
+      - microservices
+
+  micro4:
+    image: micro4:1.0
+    container_name: micro4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8004:8004"
+    networks:
+      - microservices
+
+  micro5:
+    image: micro5:1.0
+    container_name: micro5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8005:8005"
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge
