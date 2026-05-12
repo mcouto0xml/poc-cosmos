@@ -201,3 +201,5 @@ async def crash():
     """
     logger.critical("GET /crash hit - killing the process now!")
     os._exit(1)   # bypasses all Python cleanup; process dies immediately
+
+@app.get("")
