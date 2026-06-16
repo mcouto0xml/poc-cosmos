@@ -8,7 +8,23 @@ from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 import json
 
-URL = "STABLE_3"
+
+
+whoami = os.getenv("WHOAMI")
+URL: str
+
+match whoami:
+    case "STABLE_1":
+        URL = whoami
+    case "STABLE_2":
+        URL = whoami
+    case "STABLE_3":
+        URL = whoami
+    case "FEAT_2":
+        URL = whoami
+    case "FEAT_3":
+        URL = whoami
+
 # ---------------------------------------------------------------------------
 # Logging
 # ---------------------------------------------------------------------------

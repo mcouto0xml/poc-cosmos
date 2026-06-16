@@ -3,4 +3,5 @@ kind: ConfigMap
 metadata:
   name: stable1-cm
 data:
-  STABLE1: "http://stable2:8000/action"
+  STABLE_1: "http://stable2:8000/action"
+  WHOAMI: "STABLE_1"

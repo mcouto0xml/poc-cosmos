@@ -16,6 +16,8 @@ spec:
     rollingUpdate:
       maxUnavailable: 0
       maxSurge: 1
+  
+  pullPolicy: Always
 
   template:
     metadata:
